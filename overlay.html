@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Caption Overlay</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-transparent px-4 py-6">
+    <div class="flex-1">
+      <p
+        id="overlay-message"
+        class="text-center text-xs font-semibold uppercase tracking-[0.4em] text-slate-300"
+      ></p>
+    </div>
+    <div class="flex-1 flex items-end justify-center">
+      <div class="w-full max-w-[1920px] rounded-3xl bg-slate-900/70 px-6 py-8 shadow-2xl backdrop-blur-2xl">
+        <p
+          id="overlay-caption"
+          class="caption-transition text-center text-5xl font-black uppercase leading-tight tracking-tight text-white md:text-6xl lg:text-7xl"
+        ></p>
+        <p id="overlay-previous" class="mt-2 text-center text-xl font-semibold uppercase text-slate-400"></p>
+      </div>
+    </div>
+    <script src="session.js"></script>
+    <script src="display.js"></script>
+  </body>
+</html>

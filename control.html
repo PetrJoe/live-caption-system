@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Live Caption Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-950 text-white min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 py-12 space-y-10">
+      <header class="space-y-3">
+        <p class="text-sm uppercase tracking-[0.3em] text-sky-400">Live Caption System</p>
+        <h1 class="text-5xl font-semibold text-white">Caption Control</h1>
+        <p class="text-slate-300 max-w-2xl">
+          This page manages a caption session that feeds the OBS/vMix overlay. Speech is captured
+          locally with the Web Speech API and saved in <code>localStorage</code> so the overlay can
+          display the latest text in real time.
+        </p>
+      </header>
+
+      <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div>
+            <p class="text-sm text-slate-400">Session ID</p>
+            <p id="session-id" class="text-2xl font-mono text-white">—</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-400">Expires</p>
+            <p id="session-expires" class="text-base text-slate-200">—</p>
+          </div>
+          <button
+            id="regen-session"
+            class="ml-auto rounded-full border border-slate-500 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-white"
+          >
+            Regenerate Session
+          </button>
+        </div>
+        <p id="status-text" class="text-sm text-slate-400">Status: Initializing...</p>
+      </section>
+
+      <section class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-4">
+          <h2 class="text-lg font-semibold">Caption Controls</h2>
+          <div class="flex gap-3">
+            <button
+              id="start-listen"
+              class="flex-1 rounded-xl bg-sky-500/90 py-3 text-center font-semibold text-white transition hover:bg-sky-400"
+            >
+              Start Listening
+            </button>
+            <button
+              id="stop-listen"
+              class="flex-1 rounded-xl border border-slate-700 py-3 text-center font-semibold text-slate-300 hover:border-slate-500"
+            >
+              Stop
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">
+            The browser captures speech locally. Make sure you grant microphone access to continue.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+          <h2 class="text-lg font-semibold">Manual Emergency Caption</h2>
+          <div class="space-y-2">
+            <input
+              id="manual-caption"
+              type="text"
+              placeholder="Type a quick caption"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            />
+            <button
+              id="apply-manual"
+              class="w-full rounded-xl bg-emerald-500/90 py-3 text-sm font-semibold uppercase tracking-wide text-white hover:bg-emerald-400"
+            >
+              Apply Caption
+            </button>
+            <p id="manual-status" class="text-xs text-slate-400">Use this if speech-recognition misbehaves.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold">Live Preview</h2>
+          <span class="text-xs uppercase tracking-[0.25em] text-slate-500">Overlay ready</span>
+        </div>
+        <div class="text-4xl font-bold text-white leading-tight">
+          <p id="preview-caption">—</p>
+          <p id="preview-previous" class="text-base font-normal text-slate-400"></p>
+        </div>
+      </section>
+
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+        <p class="text-slate-300">
+          OBS/vMix overlay URL:
+          <code class="text-emerald-400" id="overlay-link">
+            overlay.html?session=<span id="session-id-copy">...</span>
+          </code>
+        </p>
+        <a
+          id="overlay-link-anchor"
+          href="#"
+          class="text-sky-400 underline"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open overlay preview
+        </a>
+        <p class="text-sm text-slate-400">
+          Use transparent background (width 1920 height 200) and point the overlay to the current
+          session ID. Captions update automatically every time the speech recognition writes to
+          <code>localStorage</code>.
+        </p>
+      </section>
+    </div>
+    <script src="session.js"></script>
+    <script src="speech.js"></script>
+    <script src="control.js"></script>
+  </body>
+</html>
