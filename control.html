@@ -56,6 +56,22 @@
               Stop
             </button>
           </div>
+          <div class="space-y-2 pt-4">
+            <label class="text-sm font-semibold text-slate-400" for="language-select">Input language</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <select
+                id="language-select"
+                class="min-w-[180px] rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-sky-500 focus:outline-none"
+              >
+                <option value="en-US">English (US)</option>
+                <option value="es-ES">Español (España)</option>
+                <option value="fr-FR">Français (France)</option>
+                <option value="pt-BR">Português (Brasil)</option>
+                <option value="de-DE">Deutsch (Deutschland)</option>
+              </select>
+              <p id="language-display" class="text-xs text-slate-400">Language preview</p>
+            </div>
+          </div>
           <p class="text-xs text-slate-400">
             The browser captures speech locally. Make sure you grant microphone access to continue.
           </p>

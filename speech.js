@@ -3,8 +3,11 @@
   let recognition = null;
   let listening = false;
 
-  function createRecognition(onResult, onError, onStatus) {
+  function createRecognition(onResult, onError, onStatus, language) {
     const instance = new SpeechRecognition();
+    if (language) {
+      instance.lang = language;
+    }
     instance.continuous = true;
     instance.interimResults = true;
     instance.maxAlternatives = 1;
@@ -44,7 +47,8 @@
     if (listening && recognition) {
       return;
     }
-    recognition = createRecognition(onResult, handlers.onError, handlers.onStatus);
+    const { language } = handlers;
+    recognition = createRecognition(onResult, handlers.onError, handlers.onStatus, language);
     recognition.start();
   }
 
