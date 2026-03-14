@@ -16,3 +16,15 @@ body {
     transform: translateY(0);
   }
 }
+
+.confidence-high {
+  background-color: #22c55e;
+}
+
+.confidence-medium {
+  background-color: #eab308;
+}
+
+.confidence-low {
+  background-color: #ef4444;
+}

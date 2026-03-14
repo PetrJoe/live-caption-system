@@ -72,6 +72,24 @@
               <p id="language-display" class="text-xs text-slate-400">Language preview</p>
             </div>
           </div>
+          <div class="space-y-2 pt-4">
+            <label class="text-sm font-semibold text-slate-400" for="language-override">Language override</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <select
+                id="language-override"
+                class="min-w-[180px] rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-sky-500 focus:outline-none"
+              >
+                <option value="auto">Auto-detect</option>
+                <option value="en-US">English (US)</option>
+                <option value="es-ES">Español (España)</option>
+                <option value="fr-FR">Français (France)</option>
+                <option value="pt-BR">Português (Brasil)</option>
+                <option value="de-DE">Deutsch (Deutschland)</option>
+                <option value="yo-NG">Yoruba (Nigeria)</option>
+              </select>
+              <span id="override-indicator" class="hidden text-xs text-amber-400">Override active</span>
+            </div>
+          </div>
           <p class="text-xs text-slate-400">
             The browser captures speech locally. Make sure you grant microphone access to continue.
           </p>
@@ -101,9 +119,27 @@
           <h2 class="text-2xl font-semibold">Live Preview</h2>
           <span class="text-xs uppercase tracking-[0.25em] text-slate-500">Overlay ready</span>
         </div>
+        <div id="compatibility-warning" class="hidden rounded-lg bg-amber-500/20 border border-amber-500/50 px-4 py-2 text-sm text-amber-200"></div>
+        <div id="translation-unavailable" class="hidden rounded-lg bg-red-500/20 border border-red-500/50 px-4 py-2 text-sm text-red-200"></div>
+        <div class="flex items-center gap-4 pb-2">
+          <span class="text-sm text-slate-400">Detected:</span>
+          <span id="language-detection-status" class="hidden rounded-full bg-slate-700 px-3 py-1 text-sm text-white">—</span>
+          <span id="language-confidence" class="confidence-high hidden rounded-full px-2 py-0.5 text-xs text-white">—</span>
+          <span id="translation-status" class="hidden rounded-full bg-sky-500 px-3 py-1 text-xs text-white animate-pulse">Translating...</span>
+          <span id="translation-direction" class="hidden text-sm text-sky-400">—</span>
+          <span id="translation-error" class="hidden text-sm text-red-400"></span>
+        </div>
         <div class="text-4xl font-bold text-white leading-tight">
           <p id="preview-caption">—</p>
           <p id="preview-previous" class="text-base font-normal text-slate-400"></p>
+        </div>
+        <div id="preview-original-container" class="hidden pt-2 border-t border-slate-700">
+          <p class="text-xs text-slate-500 uppercase tracking-wide pb-1">Original</p>
+          <p id="preview-original" class="text-xl text-slate-300"></p>
+        </div>
+        <div id="preview-translated-container" class="hidden pt-2 border-t border-slate-700">
+          <p class="text-xs text-sky-500 uppercase tracking-wide pb-1">Translated</p>
+          <p id="preview-translated" class="text-xl text-white"></p>
         </div>
       </section>
 
@@ -131,6 +167,8 @@
       </section>
     </div>
     <script src="session.js"></script>
+    <script src="language-detector.js"></script>
+    <script src="translator.js"></script>
     <script src="speech.js"></script>
     <script src="control.js"></script>
   </body>

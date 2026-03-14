@@ -46,7 +46,14 @@
       expires_at: now + EXPIRATION_MS,
       latest_caption: '',
       previous_caption: '',
-      status: 'active'
+      status: 'active',
+      detected_language: 'en-US',
+      translation_active: false,
+      original_text: '',
+      translation_confidence: 0,
+      language_history: [],
+      manual_override: null,
+      translation_errors: 0
     };
     saveSession(session);
     localStorage.setItem(ACTIVE_SESSION_KEY, id);
@@ -84,12 +91,46 @@
     return Date.now() >= session.expires_at;
   }
 
+  function addLanguageHistoryEntry(session, detectionResult) {
+    if (!session || !detectionResult) {
+      return session;
+    }
+    const history = session.language_history || [];
+    history.push({
+      language: detectionResult.language,
+      confidence: detectionResult.confidence,
+      timestamp: detectionResult.timestamp || Date.now(),
+      method: detectionResult.method || 'automatic'
+    });
+    if (history.length > 50) {
+      history.shift();
+    }
+    return { ...session, language_history: history };
+  }
+
+  function updateLanguageMetadata(session, metadata) {
+    if (!session) {
+      return null;
+    }
+    return {
+      ...session,
+      detected_language: metadata.detected_language || session.detected_language,
+      translation_active: metadata.translation_active !== undefined ? metadata.translation_active : session.translation_active,
+      original_text: metadata.original_text !== undefined ? metadata.original_text : session.original_text,
+      translation_confidence: metadata.translation_confidence !== undefined ? metadata.translation_confidence : session.translation_confidence,
+      manual_override: metadata.manual_override !== undefined ? metadata.manual_override : session.manual_override,
+      translation_errors: metadata.translation_errors !== undefined ? metadata.translation_errors : session.translation_errors
+    };
+  }
+
   window.CaptionSession = {
     createSession,
     loadSession,
     loadActiveSession,
     saveSession,
     removeSession,
-    isExpired
+    isExpired,
+    addLanguageHistoryEntry,
+    updateLanguageMetadata
   };
 })();

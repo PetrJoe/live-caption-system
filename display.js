@@ -15,7 +15,8 @@
     if (!captionEl || !session) {
       return;
     }
-    captionEl.textContent = session.latest_caption || 'Waiting for captions';
+    const displayText = session.latest_caption || session.original_text || 'Waiting for captions';
+    captionEl.textContent = displayText;
     previousEl.textContent = session.previous_caption || '';
     captionEl.classList.add('caption-transition');
   }
